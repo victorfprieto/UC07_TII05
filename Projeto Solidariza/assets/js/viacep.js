@@ -37,7 +37,7 @@ const campoCep = document.getElementById('cep');
 if (campoCep) {
     const campoLogradouro = document.getElementById('logradouro');
     const campoBairro = document.getElementById('bairro');
-    const campoLocalidade = document.getElementById('localidade');
+    const campoLocalidade = document.getElementById('cidade');
     const campoUf = document.getElementById('uf');
     const cepStatus = document.getElementById('cep-status');
     const btnEnviar = document.querySelector('#form-cadastro button[type="submit"]')

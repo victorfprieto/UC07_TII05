@@ -7,6 +7,22 @@
                 <h2>Entrar no Solidariza</h2>
                 <p>Acesse sua conta para acompanhar suas doações e campanhas.</p>
             </div>
+
+            <?php 
+            
+                if(isset($_GET['sucesso'])) {
+                    $mensagensSucesso = [
+                        'cadastro' => 'Cadastro realizado com sucesso. Faça o login para continuar.'
+                    ];
+                    
+                    $texto = $mensagensSucesso[$_GET['sucesso']] ?? '';
+
+                    if($texto) {
+                        echo "<div class='alerta alerta-sucesso'>".htmlspecialchars($texto)."</div>";
+                    }
+                }
+            
+            ?>
  
             <form id="form-login" class="formulario" method="POST" action="actions/auth_login">
                 <div class="grupo-input">

@@ -17,6 +17,9 @@ CREATE TABLE usuarios (
     data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+ALTER TABLE usuarios ADD COLUMN cidade VARCHAR(100);
+ALTER TABLE usuarios DROP COLUMN localidade;
+
 -- Tabela Campanhas
 CREATE TABLE campanhas (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -42,3 +45,11 @@ CREATE TABLE doacoes (
 SELECT * FROM usuarios;
 SELECT * FROM campanhas;
 SELECT * FROM doacoes;
+
+describe usuarios;
+
+-- Cadastrando as campanhas:
+insert into campanhas (titulo, descricao, status) values
+('Campanha do agasalho', 'Arrecadação de roupas de inverno, cobertores e calçados em bom estado para famílias em situação de vulnerabilidades.', 'ativo'),
+('Cesta básica solidária', 'Doe alimentos não perecíveis e itens de higiene para montagem de cestas destinadas a comunidade local.', 'ativo'),
+('Móveis que transformam', 'Doe móveis usados e eletrodomésticos em bom estado.', 'ativo');

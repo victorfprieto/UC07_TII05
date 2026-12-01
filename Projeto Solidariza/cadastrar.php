@@ -7,7 +7,21 @@
                 <p>Preencha seus dados para participar das campanhas de arrecadação</p>
             </div>
 
-            <form id="form-cadastro" class="formulario" method="POST" action="actions/auth_register.php">
+            <?php if(isset($_GET['erro'])){
+                $mensagemErro = [
+                    'campo_obrigatorio' => 'Por favor, preencha todos os campos.',
+                    'email_invalido' => 'O meail informado é inválido.',
+                    'senha_curta' => 'A senha deve ter no mínimo 6 caracteres.',
+                    'endereco_invalido' => 'O endereço informado é inválido.',
+                    'email_existente' => 'O email informado já está cadastrado.',
+                    'sistema' => 'Ocorreu um erro no sistema. Tente novamente mais tarde.'
+                ];
+                $codigo = $_GET['erro'];
+                $texto = $mensagemErro[$codigo] ?? 'Erro desconhecido';
+                echo "<div class='alerta alerta-erro'>".htmlspecialchars($texto)."</div>";
+            } ?>
+
+            <form id="form-cadastro" class="formulario" method="POST" action="actions/auth_cadastro.php">
                 <fieldset class="grupo-secao">
                     <legend>Dados pessoais e Acesso</legend>
                     <div class="grupo-input">
@@ -46,11 +60,11 @@
                     </div>
                     <div class="grupo-input">
                         <!-- ID alterado para confirma-senha -->
-                        <label for="confirma-senha">Confirme sua senha</label>
+                        <label for="confirmar-senha">Confirme sua senha</label>
                         <input 
                             type="password"
-                            id="confirma-senha"
-                            name="confirma-senha"
+                            id="confirmar-senha"
+                            name="confirmar-senha"
                             placeholder="Mínimo de 6 caracteres"
                             minlength="6"
                             required
@@ -101,11 +115,11 @@
                 
                     <div class="linha-dupla"></div>
                     <div class="grupo-input">
-                        <label for="localidade">Cidade</label>
+                        <label for="cidade">Cidade</label>
                         <input
                             type="text"
-                            id="localidade"
-                            name="localidade"
+                            id="cidade"
+                            name="cidade"
                             placeholder="Preenchido automaticamente"
                             maxlength="100"
                             required

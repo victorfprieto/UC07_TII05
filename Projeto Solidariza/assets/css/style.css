@@ -4,23 +4,24 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
  
 :root {
-    /* Paleta Principal */
-    --cor-primaria: #1B4965;
-    --cor-primaria-hover: #123348;
-    --cor-destaque: #EE6C4D;
-    --cor-destaque-hover: #D85535;
-    --cor-fundo-card: #62B6CB;
+    /* Paleta Principal inspirada no logotipo (Tons Terrosos, Acolhedores e Confiáveis) */
+    --cor-primaria: #2D3142;
+    --cor-primaria-hover: #1F222E;
+    --cor-destaque: #E85D35;
+    --cor-destaque-hover: #C94824;
+    --cor-sucesso: #2B9348;
+    --cor-fundo-card: #FFECD1;
  
     /* Cores Neutras */
-    --cor-texto: #1F2937;
-    --cor-texto-claro: #4B5563;
-    --cor-fundo-site: #F8F9FA;
+    --cor-texto: #2D3142;
+    --cor-texto-claro: #5C6378;
+    --cor-fundo-site: #F9F8F6;        /* Fundo levemente aquecido, fugindo do branco estéril */
     --cor-branco: #FFFFFF;
  
-    /* Estilos Visuais */
-    --borda-padrao: 1px solid rgba(27, 73, 101, 0.12);
-    --sombra-leve: 0 10px 25px -5px rgba(27, 73, 101, 0.06), 0 4px 10px -2px rgba(27, 73, 101, 0.04);
-    --sombra-hover: 0 20px 35px -10px rgba(27, 73, 101, 0.14);
+    /* Estilos Visuais Modernos */
+    --borda-padrao: 1px solid rgba(45, 49, 66, 0.1);
+    --sombra-leve: 0 10px 25px -5px rgba(45, 49, 66, 0.05), 0 4px 10px -2px rgba(45, 49, 66, 0.03);
+    --sombra-hover: 0 20px 35px -10px rgba(232, 93, 53, 0.15);
  
     /* Tipografia */
     --fonte-principal: 'DM Sans', sans-serif;
@@ -30,7 +31,9 @@
 /* ==========================================================================
 2. RESET CSS (Padronização entre navegadores)
    ========================================================================== */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -66,10 +69,10 @@ ul {
 3. CABEÇALHO E NAVEGAÇÃO (NAVBAR) - CONSOLIDADO
    ========================================================================== */
 .cabecalho-principal {
-    background-color: rgba(248, 249, 250, 0.9);
+    background-color: rgba(249, 248, 246, 0.85);
     backdrop-filter: blur(12px);
     border-bottom: var(--borda-padrao);
-    box-shadow: 0 4px 20px rgba(27, 73, 101, 0.04);
+    box-shadow: 0 4px 20px rgba(45, 49, 66, 0.03);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -125,17 +128,18 @@ ul {
     justify-content: center;
     background-color: var(--cor-destaque);
     color: var(--cor-branco) !important;
-    padding: 11px 22px;
-    border-radius: 12px;
+    padding: 12px 24px;
+    border-radius: 14px;
     font-family: var(--fonte-titulo);
     font-weight: 700;
-    box-shadow: 0 4px 14px rgba(238, 108, 77, 0.32);
+    box-shadow: 0 4px 14px rgba(232, 93, 53, 0.3);
     transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
  
 .btn-sustentavel:hover {
     background-color: var(--cor-destaque-hover);
-    box-shadow: 0 6px 20px rgba(238, 108, 77, 0.42);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(232, 93, 53, 0.4);
 }
  
 .btn-secundario {
@@ -144,22 +148,22 @@ ul {
     justify-content: center;
     background-color: var(--cor-branco);
     color: var(--cor-primaria);
-    padding: 11px 22px;
-    border: 1.5px solid rgba(27, 73, 101, 0.22);
-    border-radius: 12px;
+    padding: 12px 24px;
+    border: 1.5px solid rgba(45, 49, 66, 0.15);
+    border-radius: 14px;
     font-family: var(--fonte-titulo);
     font-weight: 700;
     transition: all 0.25s ease;
 }
  
 .btn-secundario:hover {
-    background-color: rgba(98, 182, 203, 0.15);
-    border-color: var(--cor-primaria);
-    color: var(--cor-primaria-hover);
+    background-color: var(--cor-fundo-card);
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
 }
  
 .btn-grande {
-    padding: 15px 30px;
+    padding: 16px 32px;
     font-size: 1.05rem;
 }
 
@@ -255,6 +259,7 @@ ul {
 .card:hover {
     box-shadow: var(--sombra-hover);
     border-color: var(--cor-destaque);
+    transform: translateY(-4px);
 }
  
 .card h4 {
@@ -276,8 +281,8 @@ ul {
     background-color: var(--cor-primaria);
     color: var(--cor-branco);
     text-align: center;
-    padding: 36px 24px;
-    margin-top: 72px;
+    padding: 40px 24px;
+    margin-top: 80px;
 }
  
 .rodape-conteudo p {
@@ -287,7 +292,7 @@ ul {
 }
  
 .rodape-conteudo small {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.6);
 }
  
 /* ==========================================================================
@@ -425,6 +430,7 @@ ul {
 .card-campanha:hover {
     box-shadow: var(--sombra-hover);
     border-color: var(--cor-destaque);
+    transform: translateY(-4px);
 }
  
 .badge-status {
@@ -432,14 +438,14 @@ ul {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    padding: 5px 12px;
+    padding: 6px 14px;
     border-radius: 999px;
     margin-bottom: 16px;
 }
  
 .badge-status.ativa {
-    background-color: rgba(98, 182, 203, 0.2);
-    color: var(--cor-primaria);
+    background-color: var(--cor-fundo-card);
+    color: var(--cor-destaque);
 }
  
 .card-campanha h4 {
@@ -459,7 +465,7 @@ ul {
 .rodape-card {
     width: 100%;
     padding-top: 16px;
-    border-top: 1px solid rgba(27, 73, 101, 0.08);
+    border-top: 1px solid rgba(45, 49, 66, 0.06);
 }
  
 .btn-bloco {
@@ -484,7 +490,7 @@ ul {
 .card-form {
     background-color: var(--cor-branco);
     border: var(--borda-padrao);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 40px;
     width: 100%;
     max-width: 650px;
@@ -506,7 +512,7 @@ ul {
     margin-bottom: 8px;
 }
 
-.cabecal-form p {
+.cabecalho-form p {
     color: var(--cor-texto-claro);
     font-size: 0.95rem;
 }
@@ -542,7 +548,7 @@ ul {
 .grupo-input input {
     padding: 12px 14px;
     border: var(--borda-padrao);
-    border-radius: 6px;
+    border-radius: 10px;
     font-family: var(--fonte-principal);
     font-size: 1rem;
     color: var(--cor-texto);
@@ -550,11 +556,10 @@ ul {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Removido o outline/borda azul ao focar ou validar com sucesso */
 .grupo-input input:focus {
     outline: none;
-    border-color: var(--borda-padrao);
-    box-shadow: none;
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgba(232, 93, 53, 0.12);
 }
 
 .texto-ajuda {
@@ -579,7 +584,7 @@ ul {
 }
 
 .rodape-form a {
-    color: var(--cor-primaria);
+    color: var(--cor-destaque);
     font-weight: 600;
 }
 
@@ -599,23 +604,20 @@ ul {
 }
 
 /* ==========================================================================
-12. ESTADOS DE VALIDAÇÃO DE FORMULÁRIOS (AULA 07)
+12. ESTADOS DE VALIDAÇÃO DE FORMULÁRIOS
    ========================================================================== */
-/* Borda vermelha suave para indicar erro de preenchimento */
 .grupo-input input.input-erro {
     border-color: #D32F2F !important;
     box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15) !important;
     outline: none;
 }
 
-/* Removido o destaque azul da classe de sucesso para manter o input neutro */
 .grupo-input input.input-sucesso {
-    border-color: rgba(27, 73, 101, 0.12);
+    border-color: rgba(45, 49, 66, 0.1);
     box-shadow: none;
     outline: none;
 }
 
-/* Texto de alerta abaixo dos inputs */
 .mensagem-erro,
 .texto-erro {
     color: #D32F2F;
@@ -626,40 +628,60 @@ ul {
 }
 
 /* ==========================================================================
-   13. UX / UI: LOADING E ANIMAÇÃO DE FEEDBACK
+13. UX / UI: LOADING E ANIMAÇÃO DE FEEDBACK
    ========================================================================== */
-/* Texto de confirmação em Verde Folha */
 .texto-sucesso {
-    color: var(--cor-primaria);
+    color: var(--cor-destaque);
     font-weight: 600;
 }
 
-/* Visual sutil aplicado aos inputs enquanto o fetch() está em andamento */
 .grupo-input input.campo-carregando {
     background-color: #F1F3F5;
     color: var(--cor-texto-claro);
     cursor: wait;
 }
 
-/* Botão desabilitado durante o carregamento */
 button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none !important;
 }
 
-/* Animação que "pisca" o campo em Verde Sálvia quando preenchido pela API */
 .campo-preenchido {
     animation: destaquePreenchido 1.2s ease;
 }
 
 @keyframes destaquePreenchido {
     0% {
-        background-color: var(--cor-fundo-card); /* Verde Sálvia (#E8F5E9) */
-        border-color: var(--cor-primaria);
+        background-color: var(--cor-fundo-card);
+        border-color: var(--cor-destaque);
     }
     100% {
         background-color: var(--cor-branco);
-        border-color: #E0E0E0;
+        border-color: rgba(45, 49, 66, 0.1);
     }
+}
+
+/* ==========================================================================
+   14. ALERTAS DE FEEDBACK DO BACK-END
+   ========================================================================== */
+.alerta {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.alerta-erro {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #EF9A9A;
+}
+
+.alerta-sucesso {
+    background-color: var(--cor-sucesso);
+    color: #FFFFFF;
+    border: 1px solid #A5D6A7;
 }
