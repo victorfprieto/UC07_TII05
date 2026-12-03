@@ -14,7 +14,7 @@ exit;
     require_once '../config/conexao.php';
 
     $nome = trim($_POST['nome'] ?? '');
-    $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL) ;
+    $email = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
     $senha = trim($_POST['senha'] ?? '');
     $confirmar_senha = trim($_POST['confirmar-senha'] ?? '');
 
