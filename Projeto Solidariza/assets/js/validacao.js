@@ -6,7 +6,7 @@ if (formCadastro) {
     const inputCep = document.getElementById('cep');
     const inputUf = document.getElementById('uf');
     const inputSenha = document.getElementById('senha');
-    const inputConfirmarSenha = document.getElementById('confirma-senha');
+    const inputConfirmarSenha = document.getElementById('confirmar-senha');
     const msgErroSenha = document.getElementById('erro-senha');
     const msgCepStatus = document.getElementById('cep-status');
 
