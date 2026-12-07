@@ -24,7 +24,7 @@
             
             ?>
  
-            <form id="form-login" class="formulario" method="POST" action="actions/auth_login">
+            <form id="form-login" class="formulario" method="POST" action="actions/auth_login.php">
                 <div class="grupo-input">
                     <label for="email">E-mail</label>
                     <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
