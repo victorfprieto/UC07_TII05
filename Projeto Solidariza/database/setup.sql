@@ -55,3 +55,4 @@ DELETE FROM usuarios WHERE id = 7;
 
 ALTER TABLE usuarios ADD COLUMN cidade VARCHAR(100);
 ALTER TABLE usuarios DROP COLUMN localidade;
+UPDATE `solidariza`.`usuarios` SET `nivel_acesso` = 'admin' WHERE (`id` = '8');

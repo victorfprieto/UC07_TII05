@@ -3,7 +3,7 @@
     if(session_status() == PHP_SESSION_NONE){
         session_start();
     }
-    $estalogado = isset($_SESSION['usuario']);
+    $estalogado = isset($_SESSION['usuario_id']);
 
     $primeiroNome = '';
     if($estalogado){
@@ -44,12 +44,8 @@
                     <a href="#campanhas">Campanhas</a>
                     <?php if($estalogado): ?>
 
-                    <li>
-                        <a href="painel.php" class="link-entrar">
-                            Olá, <?php echo htmlspecialschars($primeiroNome); ?>
-                        </a>
-                    </li>
-                    <li><a href="actions/auth_logout.php">Sair</a></li>
+                    <a href="painel.php" class="link-entrar">Olá, <?php echo htmlspecialchars($primeiroNome); ?></a>
+                    <a href="actions/auth_logout.php">Sair</a>
                     <?php else: ?>
                     <a href="login.php">Entrar</a>
                     <a href="cadastrar.php">Cadastrar</a>
