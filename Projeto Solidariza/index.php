@@ -82,6 +82,9 @@
                 Nenhuma campanha ativa no momento, volte em breve para conferir novas ações.
             </div>
         <?php else: ?>
+            <div class="grid-campanhas">
+                
+            </div>
         
         <?php endif ?>
     </section>
