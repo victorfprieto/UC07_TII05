@@ -1,4 +1,38 @@
-<?php include_once 'includes/header.php';?>
+<?php 
+
+    require_once 'config/conexao.php';
+
+    $campanhas = [];
+    $erroCarregamento = false;
+
+    try {
+
+        $sql = "SELECT id, titulo, descricao, estatus FROM campanhas WHERE estatus = 'ativa' order by id desc";
+
+        $stmt = $pdo->query($sql);
+
+        $campanhas = $stmt->fetchAll();
+
+        /*
+        echo '<pre>';
+        print_r($campanhas);
+        echo '</pre>';
+        exit;
+        */
+        
+    } catch (PDOException $erro) {
+
+        error_log('Erro ao carregar campanhas: '. $erro->getMessage());
+        $erroCarregamento = true;
+
+    }
+
+    include_once 'includes/header.php';
+
+?>
+
+
+
 
 <main class="conteudo-principal">
     <section class="hero-section">
@@ -39,32 +73,15 @@
             <h3>Campanhas Ativas</h3>
             <p>Escolha a causa e faça a diferença hoje mesmo.</p>
         </div>
-        <div class="grid-campanhas">
-            <article class="card-campanha">
-                <span class="badge-status ativa">Ativa</span>
-                <h4>Campanha do agasalho</h4>
-                <p class="descricao-campanha">Arrecadação de roupas de inverno, cobertores e calçados em bom estado para famílias em situação de vulnerabilidades.</p>
-                <div class="rodape-card">
-                    <a href="cadastro.php" class="btn-bloco btn-sustentavel">Quero doar</a>
-                </div>
-            </article>
-            <article class="card-campanha">
-                <span class="badge-status ativa">Ativa</span>
-                <h4>Cesta básica solidária</h4>
-                <p class="descricao-campanha">Doe alimentos não perecíveis e itens de higiene para montagem de cestas destinadas a comunidade local.</p>
-                <div class="rodape-card">
-                    <a href="cadastro.php" class="btn-bloco btn-sustentavel">Quero doar</a>
-                </div>
-            </article>
-            <article class="card-campanha">
-                <span class="badge-status ativa">Ativa</span>
-                <h4>Móveis que transformam</h4>
-                <p class="descricao-campanha">Doe móveis usados e eletrodomésticos em bom estado.</p>
-                <div class="rodape-card">
-                    <a href="cadastro.php" class="btn-bloco btn-sustentavel">Quero doar</a>
-                </div>
-            </article>
-        </div>
+        <?php if ($erroCarregamento): ?>
+            <div class="alerta alerta-erro">
+                Não foi possível carregar as campanhas n omomento, tente mais tarde.
+            </div>
+        <?php elseif (empty($campanhas)): ?>
+            <div class="estado-vazio">
+                Nenhuma campanha ativa no momento, volte em breve para conferir novas ações.
+            </div>
+        <?php else: ?>
     </section>
 </main>
 
