@@ -82,6 +82,8 @@
                 Nenhuma campanha ativa no momento, volte em breve para conferir novas ações.
             </div>
         <?php else: ?>
+        
+        <?php endif ?>
     </section>
 </main>
 
