@@ -41,7 +41,7 @@
                 </button>
                 <div class="menu-links">
                     <a href="index.php">Início</a>
-                    <a href="#campanhas">Campanhas</a>
+                    <a href="index.php#campanhas">Campanhas</a>
                     <?php if($estalogado): ?>
 
                     <a href="painel.php" class="link-entrar">Olá, <?php echo htmlspecialchars($primeiroNome); ?></a>

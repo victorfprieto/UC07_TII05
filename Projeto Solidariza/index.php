@@ -83,9 +83,22 @@
             </div>
         <?php else: ?>
             <div class="grid-campanhas">
-                
+                <?php foreach ($campanhas as $campanha): ?>
+                    <article class="card-campanha">
+                        <span class="badge-status ativa">
+                            <?php echo htmlspecialchars(ucfirst($campanha['estatus'])); ?>
+                        </span>
+                        <h4><?php echo htmlspecialchars($campanha['titulo']); ?></h4>
+                        <p class="descricao-campanha">
+                            <?php echo htmlspecialchars($campanha['titulo']); ?>
+                        </p>
+                        <div class="rodape-card">
+                            <a href="doar.php?campanha_id= <?php echo (int) $campanha['id']; ?>" class="btn-sustentavel btn-bloco">Quero doar</a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+               
             </div>
-        
         <?php endif ?>
     </section>
 </main>
